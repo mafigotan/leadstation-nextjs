@@ -88,7 +88,7 @@ export default function FeaturesPage() {
     <MarketingShell active="/features">
       <section className="bg-gradient-to-b from-indigo-50 to-white px-4 pb-12 pt-16 text-center sm:pt-20">
         <p className="text-sm font-semibold text-indigo-600">핵심 기능</p>
-        <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">요청은 한 문장, 나머지는 AI가 합니다</h1>
+        <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">아이디어만 주세요. 나머지는 AI가 합니다.</h1>
         <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
           프로모션 기획과 이벤트 게임, 신청폼, 페이지 내용 생성부터 사이트 글 작성, 리드에게 보내는 뉴스레터까지. 온라인 마케팅의 모든 단계에서 AI가 직접
           결과물을 만들어 드립니다.
