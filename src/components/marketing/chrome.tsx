@@ -20,8 +20,9 @@ const NAV = [
 export function Logo() {
   return (
     <Link href="/" className="flex items-baseline gap-2 text-slate-900">
-      <span className="text-xl font-bold tracking-tight">
-        LEAD<span className="text-indigo-600">station</span>
+      <span className="text-xl tracking-tight">
+        <span className="font-extrabold">LEAD</span>
+        <span className="font-semibold text-indigo-600">station</span>
       </span>
       <span className="text-xs text-slate-500">리드스테이션</span>
     </Link>
