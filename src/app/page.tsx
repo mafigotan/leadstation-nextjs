@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AiBadge, CtaBand, MarketingShell, Prompt, SectionTitle } from "@/components/marketing/chrome";
-import { HeroTabs } from "@/components/marketing/hero-tabs";
-import { BlogPostInfographic, EventPageInfographic, FeatureNewsletterInfographic, FeatureWriterInfographic, NewsletterInfographic, PromoInfographic, PromoPageInfographic, SiteHomeInfographic, WriterInfographic } from "@/components/marketing/infographics";
+import { HeroMotion } from "@/components/marketing/hero-motion";
+import { BlogPostInfographic, EventPageInfographic, FeatureNewsletterInfographic, FeatureWriterInfographic, NewsletterInfographic, PromoInfographic, SiteHomeInfographic, WriterInfographic } from "@/components/marketing/infographics";
 import { PlanSummary } from "@/components/marketing/plans";
 
 // Plan prices are read from the database on each request (no incremental cache on Cloudflare yet).
@@ -37,42 +37,6 @@ const TOOLS = [
   { badge: "AI 프로모션", href: "#ai-promo", title: "AI가 프로모션 페이지를 만들어 줍니다", desc: "프로모션 내용, 이벤트 게임, 신청폼, 페이지 제작을 한 번에 생성합니다.", visual: <PromoInfographic /> },
   { badge: "AI 뉴스레터", href: "#ai-newsletter", title: "AI가 뉴스레터를 쓰고, 디자인도 합니다", desc: "모은 리드를 구독자 그룹으로 묶고, AI가 쓴 뉴스레터를 잠재 고객에게 발송합니다.", visual: <NewsletterInfographic /> },
   { badge: "AI 블로그 포스트", href: "#ai-blog", title: "AI가 사이트에 올릴 글을 씁니다", desc: "주제만 정하면 제품 소개, 업계 소식, 활용 사례 글과 이미지를 AI가 만들고 내 사이트 블로그에 게시합니다.", visual: <WriterInfographic /> },
-];
-
-const HERO_TABS = [
-  {
-    label: "프로모션",
-    prompt: "신제품 출시 기념으로 3주 동안 룰렛 이벤트를 열고, 사전 신청자를 모으고 싶어요.",
-    items: [
-      ["프로모션 기획안", "목표, 대상, 기간, 경품"],
-      ["룰렛 이벤트 게임", "경품과 당첨 확률 설정"],
-      ["신청폼", "이름, 연락처, 개인정보 동의"],
-      ["프로모션 페이지", "문구, 이미지, 버튼까지"],
-    ] as [string, string][],
-    visual: <PromoPageInfographic />,
-  },
-  {
-    label: "뉴스레터",
-    prompt: "이번 이벤트 참여자에게 감사 인사와 신제품 소개를 보내 주세요.",
-    items: [
-      ["제목과 본문", "전할 소식과 톤에 맞춰 작성"],
-      ["뉴스레터 디자인", "이미지와 레이아웃까지"],
-      ["수신 그룹", "이벤트 참여자가 자동으로"],
-      ["발송", "고른 그룹에 바로 발송"],
-    ] as [string, string][],
-    visual: <NewsletterInfographic />,
-  },
-  {
-    label: "블로그 포스트",
-    prompt: "우리 신제품의 특징 3가지를 고객 입장에서 소개하는 글을 써 주세요.",
-    items: [
-      ["글 초안", "제목, 소제목, 본문"],
-      ["AI 이미지", "글 내용에 맞는 이미지"],
-      ["포스트 페이지", "읽기 좋은 디자인으로"],
-      ["블로그 게시", "내 사이트 블로그에 바로"],
-    ] as [string, string][],
-    visual: <BlogPostInfographic />,
-  },
 ];
 
 const CYCLE = [
@@ -126,7 +90,7 @@ export default function Home() {
             </div>
             <p className="mt-3 text-sm text-slate-500">FREE 플랜으로 30일간 무료로 사용해 보세요.</p>
           </div>
-          <HeroTabs tabs={HERO_TABS} />
+          <HeroMotion />
         </div>
       </section>
 
