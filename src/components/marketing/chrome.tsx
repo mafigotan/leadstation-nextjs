@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Children, Fragment, cloneElement, isValidElement } from "react";
 import { ContactOpenButton, ContactWidget } from "@/components/marketing/contact";
 
 // Shared pieces of the public service pages (leadstation.kr, /features, /pricing, /guide).
@@ -100,11 +101,37 @@ export function MarketingFooter() {
   );
 }
 
+// "AI" in running text gets a lime highlighter so it stands out across the service pages.
+const AI_WORD = /(?<![A-Za-z])AI(?![A-Za-z])/;
+const AI_SKIP = new Set(["a", "button", "svg", "title", "script", "style", "textarea", "option", "code", "pre"]);
+
+export function Ai() {
+  return <span className="ai-hl">AI</span>;
+}
+
+// Wraps every standalone "AI" in plain text with <Ai />. Walks plain HTML elements and fragments only;
+// components (badges, buttons, motion graphics, the Brand wordmark) are left as they are.
+export function withAi(node: React.ReactNode): React.ReactNode {
+  if (typeof node === "string") {
+    if (!AI_WORD.test(node)) return node;
+    return node.split(new RegExp(AI_WORD.source)).flatMap((part, i) => (i === 0 ? [part] : [<Ai key={`ai-${i}`} />, part]));
+  }
+  if (Array.isArray(node)) return Children.map(node, withAi);
+  if (isValidElement(node)) {
+    const { type } = node;
+    const children = (node.props as { children?: React.ReactNode }).children;
+    if (children != null && (type === Fragment || (typeof type === "string" && !AI_SKIP.has(type)))) {
+      return cloneElement(node, undefined, withAi(children));
+    }
+  }
+  return node;
+}
+
 export function MarketingShell({ active, children }: { active?: string; children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col break-keep bg-white">
       <MarketingHeader active={active} />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">{withAi(children)}</main>
       <MarketingFooter />
       <ContactWidget />
     </div>
@@ -134,9 +161,9 @@ export function Prompt({ children }: { children: React.ReactNode }) {
 export function SectionTitle({ eyebrow, title, desc, center }: { eyebrow?: React.ReactNode; title: React.ReactNode; desc?: React.ReactNode; center?: boolean }) {
   return (
     <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      {eyebrow && <p className="text-sm font-semibold text-indigo-600">{eyebrow}</p>}
-      <h2 className="mt-2 text-3xl font-bold leading-snug tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
-      {desc && <p className="mt-4 text-lg leading-relaxed text-slate-600">{desc}</p>}
+      {eyebrow && <p className="text-sm font-semibold text-indigo-600">{withAi(eyebrow)}</p>}
+      <h2 className="mt-2 text-3xl font-bold leading-snug tracking-tight text-slate-900 sm:text-4xl">{withAi(title)}</h2>
+      {desc && <p className="mt-4 text-lg leading-relaxed text-slate-600">{withAi(desc)}</p>}
     </div>
   );
 }
@@ -146,7 +173,7 @@ export function CtaBand({ title, secondary }: { title: React.ReactNode; secondar
     <section className="mx-auto max-w-6xl px-4 py-20">
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-2xl bg-slate-900 px-8 py-12 text-white sm:px-12">
         <div className="min-w-0 flex-1 basis-96">
-          <h2 className="text-2xl font-bold leading-snug sm:text-3xl">{title}</h2>
+          <h2 className="text-2xl font-bold leading-snug sm:text-3xl">{withAi(title)}</h2>
           <p className="mt-3 text-slate-300">
             도입 상담 {COMPANY.phone} · {COMPANY.email}
           </p>

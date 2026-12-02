@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { AiBadge, Brand, CtaBand, MarketingShell, Prompt, SectionTitle } from "@/components/marketing/chrome";
+import { AiBadge, Brand, CtaBand, withAi, MarketingShell, Prompt, SectionTitle } from "@/components/marketing/chrome";
 import { HeroMotion } from "@/components/marketing/hero-motion";
 import { BlogPostInfographic, EventPageInfographic, FeatureNewsletterInfographic, FeatureWriterInfographic, NewsletterInfographic, PromoInfographic, SiteHomeInfographic, WriterInfographic } from "@/components/marketing/infographics";
 import { PlanSummary } from "@/components/marketing/plans";
@@ -54,7 +54,7 @@ function MoreLink({ href }: { href: string }) {
 }
 
 function Steps({ steps }: { steps: { title: string; desc: string }[] }) {
-  return (
+  return withAi(
     <ol className="mt-10 grid gap-4 md:grid-cols-3">
       {steps.map((s, i) => (
         <li key={s.title} className="card flex flex-col gap-3 p-6">
@@ -63,7 +63,7 @@ function Steps({ steps }: { steps: { title: string; desc: string }[] }) {
           <p className="text-sm leading-relaxed text-slate-600">{s.desc}</p>
         </li>
       ))}
-    </ol>
+    </ol>,
   );
 }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GameIcon } from "@/components/marketing/infographics";
-import { AiBadge, Brand, CtaBand, MarketingShell, Prompt, SectionTitle } from "@/components/marketing/chrome";
+import { AiBadge, Brand, CtaBand, MarketingShell, Prompt, SectionTitle, withAi } from "@/components/marketing/chrome";
 import { FeatureMotion } from "@/components/marketing/feature-motion";
 
 export const metadata: Metadata = {
@@ -52,7 +52,7 @@ const BLOG_STEPS: [string, string][] = [
 ];
 
 function FeatureList({ items }: { items: [string, string][] }) {
-  return (
+  return withAi(
     <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(([t, d]) => (
         <li key={t} className="rounded-xl border border-slate-200 bg-white p-5">
@@ -60,12 +60,12 @@ function FeatureList({ items }: { items: [string, string][] }) {
           <span className="mt-1 block text-sm leading-relaxed text-slate-600">{d}</span>
         </li>
       ))}
-    </ul>
+    </ul>,
   );
 }
 
 function AiSteps({ items }: { items: [string, string][] }) {
-  return (
+  return withAi(
     <ol className={`mt-6 grid gap-4 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {items.map(([t, d], i) => (
         <li key={t} className="card flex flex-col gap-2 p-6">
@@ -74,7 +74,7 @@ function AiSteps({ items }: { items: [string, string][] }) {
           <span className="text-sm leading-relaxed text-slate-600">{d}</span>
         </li>
       ))}
-    </ol>
+    </ol>,
   );
 }
 
@@ -99,7 +99,7 @@ function ToolSection({
   gray?: boolean;
   children: React.ReactNode;
 }) {
-  return (
+  return withAi(
     <section id={id} className={`scroll-mt-20 py-20 ${gray ? "bg-slate-50" : ""}`}>
       <div className="mx-auto max-w-6xl px-4">
         <div className={`flex flex-wrap items-center gap-10 ${reverse ? "flex-row-reverse" : ""}`}>
@@ -114,7 +114,7 @@ function ToolSection({
         <h3 className="mt-12 text-sm font-semibold text-indigo-600">핵심 기능</h3>
         {children}
       </div>
-    </section>
+    </section>,
   );
 }
 

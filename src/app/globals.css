@@ -85,3 +85,6 @@ body {
 .mg[data-step="5"] .s5, .mg[data-step="6"] .s5{opacity:1;transform:none}
 .mg[data-step="6"] .s6{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.mg *{animation:none!important;transition:none!important}}
+
+/* "AI" highlighter in running text on the service pages (withAi in components/marketing/chrome.tsx) */
+.ai-hl{font-weight:800;color:#0f172a;background:linear-gradient(transparent 42%,#bef264 42%,#bef264 96%,transparent 96%);padding:0 .1em;margin:0 .02em;border-radius:.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
