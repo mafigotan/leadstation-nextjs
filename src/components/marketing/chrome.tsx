@@ -28,6 +28,17 @@ export function Logo() {
   );
 }
 
+// Brand wordmark for running text: bold "LEAD" + "station" in the brand colour.
+// "lead" sets the colour of LEAD when the surrounding text is itself indigo.
+export function Brand({ lead = "" }: { lead?: string }) {
+  return (
+    <span className="whitespace-nowrap">
+      <span className={`font-extrabold ${lead}`}>LEAD</span>
+      <span className="font-semibold text-indigo-600">station</span>
+    </span>
+  );
+}
+
 export function MarketingHeader({ active }: { active?: string }) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -119,7 +130,7 @@ export function Prompt({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function SectionTitle({ eyebrow, title, desc, center }: { eyebrow?: string; title: React.ReactNode; desc?: React.ReactNode; center?: boolean }) {
+export function SectionTitle({ eyebrow, title, desc, center }: { eyebrow?: React.ReactNode; title: React.ReactNode; desc?: React.ReactNode; center?: boolean }) {
   return (
     <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow && <p className="text-sm font-semibold text-indigo-600">{eyebrow}</p>}

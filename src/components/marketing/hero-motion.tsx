@@ -89,7 +89,7 @@ export function HeroMotion() {
         <rect className="hm-halo" x="170" y="152" width="220" height="154" rx="20"/>
         <rect className="hm-hub" x="170" y="152" width="220" height="154" rx="20"/>
         <circle cx="190" cy="174" r="7" fill="#4f46e5"/><path d="M187 174h6M190 171v6" stroke="#fff" strokeWidth="1.6"/>
-        <text className="hm-t" x="203" y="178" fontSize="13">LEADstation</text>
+        <text className="hm-t" x="203" y="178" fontSize="13"><tspan fontWeight="800">LEAD</tspan><tspan fontWeight="600" fill="#4f46e5">station</tspan></text>
         <text x="374" y="178" textAnchor="end" className="hm-s">이번 달</text>
         <text className="hm-s" x="186" y="202">신규 리드</text>
         <text className="hm-s" x="254" y="202">뉴스레터 열람</text>

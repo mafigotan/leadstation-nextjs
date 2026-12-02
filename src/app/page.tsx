@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { AiBadge, CtaBand, MarketingShell, Prompt, SectionTitle } from "@/components/marketing/chrome";
+import { AiBadge, Brand, CtaBand, MarketingShell, Prompt, SectionTitle } from "@/components/marketing/chrome";
 import { HeroMotion } from "@/components/marketing/hero-motion";
 import { BlogPostInfographic, EventPageInfographic, FeatureNewsletterInfographic, FeatureWriterInfographic, NewsletterInfographic, PromoInfographic, SiteHomeInfographic, WriterInfographic } from "@/components/marketing/infographics";
 import { PlanSummary } from "@/components/marketing/plans";
@@ -82,7 +82,7 @@ export default function Home() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               온라인 프로모션, 뉴스레터, 블로그 포스트. 온라인 마케팅에서 가장 중요한 세 가지 업무를 AI가 대신 만들어 드립니다. 프로모션으로 잠재 고객을 모으고, 그
-              고객에게 보낼 뉴스레터와 사이트에 올릴 블로그 포스트도 AI가 쓰고, 발송과 게시까지 리드스테이션 한 곳에서 끝납니다.
+              고객에게 보낼 뉴스레터와 사이트에 올릴 블로그 포스트도 AI가 쓰고, 발송과 게시까지 <Brand /> 한 곳에서 끝납니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/login" className="btn-primary px-6 py-3 text-base">30일 무료로 시작하기</Link>
@@ -97,9 +97,9 @@ export default function Home() {
       {/* The three AI tools */}
       <section id="ai-tools" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
         <SectionTitle
-          eyebrow="리드스테이션의 3가지 AI 도구"
+          eyebrow={<><Brand lead="text-slate-900" />의 3가지 AI 도구</>}
           title={<>온라인 마케팅에서 가장 중요한 세 가지,<br />AI로 쉽고 편리하게 만들어 보세요.</>}
-          desc="잠재 고객을 모으는 프로모션, 관계를 이어가는 뉴스레터, 검색과 재방문을 부르는 블로그 포스트. 리드스테이션은 이 세 가지 마케팅 업무를 위해 만든 AI 도구입니다."
+          desc={<>잠재 고객을 모으는 프로모션, 관계를 이어가는 뉴스레터, 검색과 재방문을 부르는 블로그 포스트. <Brand />은 이 세 가지 마케팅 업무를 위해 만든 AI 도구입니다.</>}
         />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {TOOLS.map((t) => (
@@ -141,7 +141,7 @@ export default function Home() {
           <div className="min-w-0 flex-1 basis-96">
             <SectionTitle
               eyebrow="AI 뉴스레터"
-              title={<>모은 리드에게 보낼 뉴스레터,<br />AI가 쓰고 리드스테이션에서 관리</>}
+              title={<>모은 리드에게 보낼 뉴스레터,<br />AI가 쓰고 <Brand />에서 관리</>}
               desc="전할 소식과 톤만 정하면 AI가 제목, 본문, 이미지를 작성합니다. 받을 그룹을 고르면 잠재 고객에게 바로 발송됩니다."
             />
             <div className="mt-6"><Prompt>&ldquo;이번 이벤트 참여자에게 감사 인사와 신제품 소개를 보내 주세요.&rdquo;</Prompt></div>
@@ -199,9 +199,9 @@ export default function Home() {
             </p>
           </div>
           <div className="rounded-xl border-2 border-indigo-600 bg-white p-6">
-            <div className="font-semibold text-indigo-600">리드스테이션에서는</div>
+            <div className="font-semibold text-indigo-600"><Brand lead="text-slate-900" />에서는</div>
             <p className="mt-2 leading-relaxed text-slate-700">
-              프로모션, 뉴스레터, 블로그 포스트의 전 과정이 AI Powered Marketing Platform인 리드스테이션 한 곳에서 이루어집니다.
+              프로모션, 뉴스레터, 블로그 포스트의 전 과정이 AI Powered Marketing Platform인 <Brand /> 한 곳에서 이루어집니다.
             </p>
           </div>
         </div>
