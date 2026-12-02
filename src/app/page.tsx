@@ -199,7 +199,7 @@ export default function Home() {
             </p>
           </div>
           <div className="rounded-xl border-2 border-indigo-600 bg-white p-6">
-            <div className="font-semibold text-indigo-600"><Brand lead="text-slate-900" />에서는</div>
+            <div className="font-semibold text-slate-900"><Brand />에서는</div>
             <p className="mt-2 leading-relaxed text-slate-700">
               프로모션, 뉴스레터, 블로그 포스트의 전 과정이 AI Powered Marketing Platform인 <Brand /> 한 곳에서 이루어집니다.
             </p>
