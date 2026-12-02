@@ -73,3 +73,15 @@ body {
 @keyframes hm-grow{0%{transform:scaleX(.12)}75%,92%{transform:scaleX(1)}100%{transform:scaleX(.12)}}
 @keyframes hm-toast{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}70%{opacity:1;transform:translateY(-8px)}100%{opacity:0;transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.hm *{animation:none!important}.hm-toast{display:none}.hm-chk{opacity:1}}
+
+/* Features page motion graphics (src/components/marketing/feature-motion.tsx) */
+.mg{width:100%;height:auto;display:block;font-family:inherit;color-scheme:light}
+.mg :is(.s1,.s2,.s3,.s4,.s5,.s6){opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease;transform-box:fill-box;transform-origin:left center}
+.mg .ty{transform:scaleX(0)}
+.mg[data-step="1"] .s1, .mg[data-step="2"] .s1, .mg[data-step="3"] .s1, .mg[data-step="4"] .s1, .mg[data-step="5"] .s1, .mg[data-step="6"] .s1{opacity:1;transform:none}
+.mg[data-step="2"] .s2, .mg[data-step="3"] .s2, .mg[data-step="4"] .s2, .mg[data-step="5"] .s2, .mg[data-step="6"] .s2{opacity:1;transform:none}
+.mg[data-step="3"] .s3, .mg[data-step="4"] .s3, .mg[data-step="5"] .s3, .mg[data-step="6"] .s3{opacity:1;transform:none}
+.mg[data-step="4"] .s4, .mg[data-step="5"] .s4, .mg[data-step="6"] .s4{opacity:1;transform:none}
+.mg[data-step="5"] .s5, .mg[data-step="6"] .s5{opacity:1;transform:none}
+.mg[data-step="6"] .s6{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mg *{animation:none!important;transition:none!important}}
